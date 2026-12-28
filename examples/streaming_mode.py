@@ -289,10 +289,16 @@ async def example_async_iterable_prompt():
         # messages were sent.
         while True:
             try:
+                received_result = False
                 async with asyncio.timeout(30.0):
                     async for msg in client.receive_response():
                         display_message(msg)
-            except (asyncio.TimeoutError, StopAsyncIteration):
+                        if isinstance(msg, ResultMessage):
+                            received_result = True
+                # A response ending without a result means the stream closed.
+                if not received_result:
+                    break
+            except asyncio.TimeoutError:
                 break
 
     print("\n")
