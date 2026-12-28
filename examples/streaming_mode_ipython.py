@@ -14,7 +14,7 @@ bash commands, edit files, search the web, fetch web content) to accomplish.
 # BASIC STREAMING
 # ============================================================================
 
-from claude_agent_sdk import AssistantMessage, ClaudeSDKClient, ResultMessage, TextBlock
+from claude_agent_sdk import AssistantMessage, ClaudeSDKClient, TextBlock
 
 async with ClaudeSDKClient() as client:
     print("User: What is 2+2?")
@@ -30,8 +30,6 @@ async with ClaudeSDKClient() as client:
 # ============================================================================
 # STREAMING WITH REAL-TIME DISPLAY
 # ============================================================================
-
-import asyncio
 
 from claude_agent_sdk import AssistantMessage, ClaudeSDKClient, TextBlock
 
@@ -89,7 +87,9 @@ await client.disconnect()
 # IMPORTANT: Interrupts require active message consumption. You must be
 # consuming messages from the client for the interrupt to be processed.
 
-from claude_agent_sdk import AssistantMessage, ClaudeSDKClient, TextBlock
+import asyncio
+
+from claude_agent_sdk import AssistantMessage, ClaudeSDKClient, ResultMessage, TextBlock
 
 async with ClaudeSDKClient() as client:
     print("\n--- Sending initial message ---\n")
@@ -140,6 +140,8 @@ async with ClaudeSDKClient() as client:
 # ============================================================================
 # ERROR HANDLING PATTERN
 # ============================================================================
+
+import asyncio
 
 from claude_agent_sdk import AssistantMessage, ClaudeSDKClient, TextBlock
 
@@ -210,7 +212,7 @@ async with ClaudeSDKClient() as client:
 # COLLECTING ALL MESSAGES INTO A LIST
 # ============================================================================
 
-from claude_agent_sdk import AssistantMessage, ClaudeSDKClient, TextBlock
+from claude_agent_sdk import AssistantMessage, ClaudeSDKClient, ResultMessage, TextBlock
 
 async with ClaudeSDKClient() as client:
     print("User: What are the primary colors?")
